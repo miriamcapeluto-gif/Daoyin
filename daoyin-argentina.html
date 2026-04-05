@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asociación Argentina de Daoyin Yangsheng Gong</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #8B1A1A; --rojo-claro: #C0392B;
+    --dorado: #B8860B; --dorado-claro: #D4A017;
+    --crema: #F5F0E8; --crema-oscura: #E8DFC8;
+    --tierra: #5C3D1E; --tierra-claro: #7A5230;
+    --negro-suave: #1C1008; --gris-texto: #3A2D1E;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--crema); color:var(--gris-texto); font-family:'EB Garamond',Georgia,serif; font-size:18px; line-height:1.75; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    background:var(--negro-suave); border-bottom:2px solid var(--dorado);
+    padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; height:64px;
+  }
+  .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .nav-logo img { height:46px; width:46px; object-fit:contain; border-radius:50%; }
+  .nav-logo-text { font-family:'Cinzel',serif; color:var(--dorado-claro); font-size:0.78rem; letter-spacing:0.08em; line-height:1.3; }
+  .nav-logo-text span { display:block; color:var(--crema-oscura); font-size:0.63rem; opacity:0.7; }
+  .nav-links { display:flex; gap:1.1rem; list-style:none; }
+  .nav-links a { font-family:'Cinzel',serif; font-size:0.66rem; letter-spacing:0.1em; color:var(--crema-oscura); text-decoration:none; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--dorado-claro); }
+  .nav-cta { background:var(--rojo) !important; color:var(--crema) !important; padding:5px 12px; border-radius:2px; border:1px solid var(--dorado) !important; }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+  .hamburger span { width:24px; height:2px; background:var(--dorado-claro); display:block; }
+
+  /* HERO */
+  .hero {
+    min-height:100vh;
+    background:linear-gradient(to bottom,rgba(28,16,8,0.80) 0%,rgba(28,16,8,0.48) 50%,rgba(28,16,8,0.88) 100%),
+      url('img166.jpg') center 30%/cover no-repeat;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:7rem 2rem 4rem; position:relative;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(184,134,11,0.05) 60px),
+      repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(184,134,11,0.05) 60px);
+    pointer-events:none;
+  }
+  .hero-logos { display:flex; gap:2rem; align-items:center; justify-content:center; margin-bottom:1.8rem; flex-wrap:wrap; }
+  .hero-logos img { height:88px; width:88px; object-fit:contain; filter:drop-shadow(0 2px 10px rgba(0,0,0,0.7)); }
+  .hero-logos .logo-banner { height:88px; width:auto; border-radius:0; }
+  .hero-tag { font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:0.28em; color:var(--dorado-claro); text-transform:uppercase; margin-bottom:1.1rem; border-top:1px solid var(--dorado); border-bottom:1px solid var(--dorado); padding:5px 18px; }
+  .hero h1 { font-family:'Cinzel',serif; font-size:clamp(1.8rem,4.5vw,3.1rem); font-weight:600; color:var(--crema); letter-spacing:0.06em; line-height:1.2; margin-bottom:0.3rem; }
+  .hero h1 span { color:var(--dorado-claro); display:block; font-size:0.75em; margin-top:0.2rem; }
+  .hero-sub { font-size:1.08rem; color:var(--crema-oscura); max-width:570px; margin:1.1rem auto 2rem; font-style:italic; }
+  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; }
+  .btn-primary { background:var(--rojo); color:var(--crema); border:1px solid var(--dorado); padding:11px 26px; font-family:'Cinzel',serif; font-size:0.74rem; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none; transition:background 0.2s; cursor:pointer; display:inline-block; }
+  .btn-primary:hover { background:var(--rojo-claro); }
+  .btn-outline { background:transparent; color:var(--dorado-claro); border:1px solid var(--dorado); padding:11px 26px; font-family:'Cinzel',serif; font-size:0.74rem; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none; transition:background 0.2s; }
+  .btn-outline:hover { background:rgba(184,134,11,0.15); }
+
+  /* SECTIONS */
+  section { padding:5rem 2rem; }
+  .section-inner { max-width:1100px; margin:0 auto; }
+  .section-header { text-align:center; margin-bottom:3rem; }
+  .section-tag { font-family:'Cinzel',serif; font-size:0.67rem; letter-spacing:0.28em; color:var(--dorado); text-transform:uppercase; display:block; margin-bottom:0.6rem; }
+  .section-header h2 { font-family:'Cinzel',serif; font-size:clamp(1.5rem,3vw,2.2rem); color:var(--tierra); font-weight:600; line-height:1.2; }
+  .divider { width:60px; height:2px; background:linear-gradient(to right,var(--dorado),var(--rojo),var(--dorado)); margin:1rem auto 0; }
+  .section-desc { max-width:660px; margin:1.1rem auto 0; text-align:center; color:var(--tierra-claro); font-style:italic; }
+
+  /* QUÉ ES */
+  #que-es { background:var(--crema); }
+  .que-es-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; }
+  .que-es-text h3 { font-family:'Cinzel',serif; font-size:1.35rem; color:var(--rojo); margin-bottom:1rem; }
+  .que-es-text p { margin-bottom:1rem; color:var(--gris-texto); }
+  .que-es-img { border:3px solid var(--dorado); aspect-ratio:4/3; overflow:hidden; }
+  .que-es-img img { width:100%; height:100%; object-fit:cover; }
+  .pillares { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+  .pilar { background:var(--crema-oscura); border-left:3px solid var(--rojo); padding:1.5rem; }
+  .pilar .num { font-family:'Cinzel',serif; font-size:2rem; color:var(--rojo); opacity:0.4; line-height:1; }
+  .pilar h4 { font-family:'Cinzel',serif; font-size:1rem; color:var(--tierra); margin:0.4rem 0; }
+  .pilar p { font-size:0.93rem; color:var(--tierra-claro); }
+
+  /* VIDEOS */
+  #videos { background:var(--negro-suave); }
+  #videos .section-header h2 { color:var(--dorado-claro); }
+  #videos .section-tag { color:var(--rojo-claro); }
+  #videos .section-desc { color:var(--crema-oscura); }
+  .videos-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; }
+  .video-card { background:rgba(255,255,255,0.05); border:1px solid rgba(184,134,11,0.3); }
+  .video-embed { aspect-ratio:16/9; }
+  .video-embed iframe { width:100%; height:100%; border:none; display:block; }
+  .video-info { padding:1rem 1.2rem; }
+  .video-badge { display:inline-block; font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:0.15em; padding:3px 8px; border:1px solid var(--dorado); color:var(--dorado); text-transform:uppercase; margin-bottom:0.4rem; }
+  .video-info h4 { font-family:'Cinzel',serif; font-size:0.97rem; color:var(--crema); margin-bottom:0.25rem; }
+  .video-info p { font-size:0.87rem; color:var(--crema-oscura); opacity:0.7; }
+
+  /* GALERÍA */
+  #galeria { background:var(--crema-oscura); }
+  .gallery-tabs { display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:center; margin-bottom:2rem; }
+  .tab-btn { font-family:'Cinzel',serif; font-size:0.67rem; letter-spacing:0.12em; text-transform:uppercase; padding:7px 15px; border:1px solid var(--dorado); background:transparent; color:var(--tierra); cursor:pointer; transition:all 0.2s; }
+  .tab-btn.active { background:var(--rojo); color:var(--crema); border-color:var(--rojo); }
+  .tab-btn:hover:not(.active) { background:rgba(184,134,11,0.15); }
+  .gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1rem; }
+  .gallery-item { aspect-ratio:4/3; overflow:hidden; border:2px solid transparent; transition:border-color 0.2s; cursor:pointer; position:relative; }
+  .gallery-item:hover { border-color:var(--dorado); }
+  .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; display:block; }
+  .gallery-item:hover img { transform:scale(1.05); }
+  .gallery-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(28,16,8,0.72) 0%,transparent 55%); display:flex; align-items:flex-end; padding:0.75rem; opacity:0; transition:opacity 0.25s; }
+  .gallery-item:hover .gallery-overlay { opacity:1; }
+  .overlay-label { font-family:'Cinzel',serif; font-size:0.7rem; color:var(--crema); letter-spacing:0.07em; }
+  .gallery-cat-badge { position:absolute; top:8px; left:8px; font-family:'Cinzel',serif; font-size:0.58rem; letter-spacing:0.1em; padding:3px 7px; background:rgba(28,16,8,0.75); color:var(--dorado); border:1px solid rgba(184,134,11,0.5); text-transform:uppercase; }
+
+  /* LIGHTBOX */
+  .lightbox { display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.93); align-items:center; justify-content:center; padding:1rem; }
+  .lightbox.open { display:flex; }
+  .lightbox img { max-width:90vw; max-height:85vh; object-fit:contain; border:2px solid var(--dorado); }
+  .lightbox-close { position:absolute; top:1rem; right:1.5rem; font-size:2rem; color:var(--dorado-claro); cursor:pointer; background:none; border:none; line-height:1; font-family:'Cinzel',serif; }
+  .lightbox-caption { position:absolute; bottom:1.5rem; left:50%; transform:translateX(-50%); font-family:'Cinzel',serif; font-size:0.83rem; color:var(--crema); letter-spacing:0.1em; background:rgba(28,16,8,0.72); padding:6px 16px; border:1px solid rgba(184,134,11,0.4); white-space:nowrap; }
+
+  /* EVENTOS */
+  #eventos { background:var(--crema); }
+  .eventos-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr)); gap:1.5rem; }
+  .evento-card { background:var(--crema-oscura); border-top:3px solid var(--rojo); padding:1.5rem; }
+  .evento-fecha { display:flex; align-items:baseline; gap:0.5rem; margin-bottom:0.6rem; }
+  .evento-dia { font-family:'Cinzel',serif; font-size:2.3rem; color:var(--rojo); line-height:1; font-weight:600; }
+  .evento-mesanio { font-family:'Cinzel',serif; font-size:0.77rem; color:var(--dorado); letter-spacing:0.1em; text-transform:uppercase; }
+  .evento-tipo { display:inline-block; font-family:'Cinzel',serif; font-size:0.61rem; letter-spacing:0.15em; padding:3px 8px; background:var(--rojo); color:var(--crema); text-transform:uppercase; margin-bottom:0.6rem; }
+  .evento-card h3 { font-family:'Cinzel',serif; font-size:1rem; color:var(--tierra); margin-bottom:0.4rem; }
+  .evento-card p { font-size:0.91rem; color:var(--tierra-claro); }
+  .evento-lugar { margin-top:0.6rem; font-size:0.82rem; color:var(--dorado); font-style:italic; }
+
+  /* CENTROS */
+  #centros { background:var(--crema-oscura); }
+  .centros-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:2rem; align-items:start; }
+  .centro-card { background:var(--crema); border:1px solid rgba(184,134,11,0.3); padding:2rem; text-align:center; }
+  .centro-card img { height:110px; object-fit:contain; margin-bottom:1rem; max-width:100%; }
+  .centro-card h4 { font-family:'Cinzel',serif; font-size:0.9rem; color:var(--tierra); letter-spacing:0.05em; margin-bottom:0.4rem; }
+  .centro-card p { font-size:0.85rem; color:var(--tierra-claro); }
+
+  /* INSCRIPCIÓN */
+  #inscripcion { background:var(--negro-suave); }
+  #inscripcion .section-header h2 { color:var(--dorado-claro); }
+  #inscripcion .section-tag { color:var(--rojo-claro); }
+  #inscripcion .section-desc { color:var(--crema-oscura); }
+  .inscripcion-layout { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
+  .insc-info h3 { font-family:'Cinzel',serif; font-size:1.2rem; color:var(--dorado-claro); margin-bottom:0.8rem; }
+  .insc-info p { color:var(--crema-oscura); margin-bottom:0.7rem; }
+  .insc-lista { list-style:none; margin-top:1.1rem; }
+  .insc-lista li { padding:0.65rem 0; border-bottom:1px solid rgba(184,134,11,0.2); color:var(--crema-oscura); display:flex; align-items:flex-start; gap:0.7rem; font-size:0.91rem; }
+  .insc-lista li::before { content:'✦'; color:var(--dorado); font-size:0.73rem; margin-top:4px; flex-shrink:0; }
+  .insc-form { background:rgba(255,255,255,0.05); border:1px solid rgba(184,134,11,0.3); padding:2rem; }
+  .insc-form h3 { font-family:'Cinzel',serif; font-size:1.1rem; color:var(--crema); margin-bottom:1.4rem; padding-bottom:0.7rem; border-bottom:1px solid rgba(184,134,11,0.3); }
+  .form-group { margin-bottom:1rem; }
+  .form-group label { display:block; font-family:'Cinzel',serif; font-size:0.66rem; letter-spacing:0.15em; color:var(--dorado); text-transform:uppercase; margin-bottom:0.3rem; }
+  .form-group input, .form-group select, .form-group textarea { width:100%; background:rgba(245,240,232,0.07); border:1px solid rgba(184,134,11,0.3); color:var(--crema); padding:8px 12px; font-family:'EB Garamond',serif; font-size:1rem; outline:none; transition:border-color 0.2s; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--dorado); }
+  .form-group select option { background:var(--negro-suave); }
+  .form-group textarea { resize:vertical; min-height:72px; }
+  .form-submit { width:100%; background:var(--rojo); color:var(--crema); border:1px solid var(--dorado); padding:11px; font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; transition:background 0.2s; margin-top:0.3rem; }
+  .form-submit:hover { background:var(--rojo-claro); }
+
+  /* CONTACTO */
+  #contacto { background:var(--crema); }
+  .contacto-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1.2rem; }
+  .contacto-card { background:var(--crema-oscura); border-bottom:3px solid var(--dorado); padding:1.6rem 1.2rem; text-align:center; }
+  .contacto-icon { font-size:1.7rem; margin-bottom:0.5rem; display:block; }
+  .contacto-card h4 { font-family:'Cinzel',serif; font-size:0.76rem; letter-spacing:0.14em; color:var(--tierra); text-transform:uppercase; margin-bottom:0.35rem; }
+  .contacto-card p, .contacto-card a { color:var(--tierra-claro); text-decoration:none; font-size:0.9rem; }
+  .contacto-card a:hover { color:var(--rojo); }
+
+  /* FOOTER */
+  footer { background:var(--negro-suave); border-top:2px solid var(--dorado); padding:3rem 2rem; text-align:center; }
+  .footer-logo { height:68px; margin-bottom:0.8rem; }
+  .footer-title { font-family:'Cinzel',serif; color:var(--dorado-claro); letter-spacing:0.1em; margin-bottom:1.4rem; font-size:0.88rem; }
+  .footer-links { display:flex; gap:1.8rem; justify-content:center; flex-wrap:wrap; margin-bottom:2rem; }
+  .footer-links a { font-family:'Cinzel',serif; font-size:0.67rem; letter-spacing:0.12em; color:var(--crema-oscura); text-decoration:none; text-transform:uppercase; opacity:0.6; transition:opacity 0.2s; }
+  .footer-links a:hover { opacity:1; color:var(--dorado-claro); }
+  .footer-copy { font-size:0.8rem; color:var(--crema-oscura); opacity:0.33; }
+
+  /* RESPONSIVE */
+  @media (max-width:768px) {
+    .nav-links { display:none; }
+    .nav-links.open { display:flex; flex-direction:column; position:absolute; top:64px; left:0; right:0; background:var(--negro-suave); border-bottom:2px solid var(--dorado); padding:1.5rem 2rem; gap:1.2rem; }
+    .hamburger { display:flex; }
+    .que-es-grid, .inscripcion-layout { grid-template-columns:1fr; }
+    .pillares { grid-template-columns:1fr; }
+    .hero-logos img { height:68px; width:68px; }
+    .hero-logos .logo-banner { height:68px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio" class="nav-logo">
+    <img src="WhatsApp_Image_2026-03-17_at_08_32_00.jpeg" alt="Logo Asociación">
+    <div class="nav-logo-text">DAOYIN YANGSHENG GONG<span>ARGENTINA</span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#que-es">La Disciplina</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+    <li><a href="#centros">Centros</a></li>
+    <li><a href="#inscripcion">Inscripción</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+  <button class="hamburger" id="menuBtn" aria-label="Menú"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-logos">
+    <img src="WhatsApp_Image_2026-03-17_at_08_32_00.jpeg" alt="Logo Asociación Argentina">
+    <img src="WhatsApp_Image_2026-03-17_at_18_11_12__1_.jpeg" alt="Banner institucional" class="logo-banner">
+  </div>
+  <div class="hero-tag">Asociación Argentina · Patrimonio Cultural Inmaterial UNESCO</div>
+  <h1>Daoyin Yangsheng Gong<span>Argentina · 道引養生功</span></h1>
+  <p class="hero-sub">El arte milenario chino de cultivar la salud a través del movimiento, la respiración y la intención. Raíces ancestrales, práctica viva en Argentina.</p>
+  <div class="hero-btns">
+    <a href="#inscripcion" class="btn-primary">Quiero inscribirme</a>
+    <a href="#que-es" class="btn-outline">Conocer la disciplina</a>
+  </div>
+</section>
+
+<!-- QUÉ ES -->
+<section id="que-es">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">La Disciplina</span>
+      <h2>¿Qué es el Daoyin Yangsheng Gong?</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="que-es-grid">
+      <div class="que-es-text">
+        <h3>Arte ancestral para la salud integral</h3>
+        <p>El Daoyin Yangsheng Gong es un sistema de ejercicios terapéuticos de origen chino que combina movimientos suaves, respiración consciente y concentración mental. Su nombre significa "conducir y guiar la energía vital para nutrir la vida".</p>
+        <p>Desarrollado y codificado por el Prof. Zhang Guangde en la Universidad de Educación Física de Beijing, es reconocido por la UNESCO como Patrimonio Cultural Inmaterial de la Humanidad.</p>
+        <p>La práctica regular mejora la circulación del qi (energía vital), fortalece el sistema inmunológico, reduce el estrés y favorece el equilibrio emocional, siendo accesible a todas las edades y condiciones físicas.</p>
+        <a href="#inscripcion" class="btn-primary" style="margin-top:1rem;">Comenzar a practicar</a>
+      </div>
+      <div class="que-es-img">
+        <img src="img166.jpg" alt="Práctica en China">
+      </div>
+    </div>
+    <div class="pillares">
+      <div class="pilar"><div class="num">01</div><h4>Forma</h4><p>Movimientos precisos y fluidos que armonizan el cuerpo físico y los meridianos de energía.</p></div>
+      <div class="pilar"><div class="num">02</div><h4>Respiración</h4><p>Técnicas de respiración natural y coordinada que potencian la circulación del qi.</p></div>
+      <div class="pilar"><div class="num">03</div><h4>Intención</h4><p>La mente guía la energía. La concentración tranquila multiplica los beneficios de la práctica.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">28 de marzo · Primer Encuentro Internacional</span>
+      <h2>Videos de la Asociación</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Primer Encuentro Internacional de Daoyin Yangsheng Gong en Argentina, con sedes simultáneas en Tandil y Buenos Aires.</p>
+    </div>
+    <div class="videos-grid">
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/-ZEDhylObFE" title="Primer Encuentro Internacional - Tandil" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-badge">Encuentro Internacional</span>
+          <h4>Primer Encuentro Internacional — Tandil</h4>
+          <p>28 de marzo · Tandil, Buenos Aires</p>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/JV5yLcK9LOs" title="Primer Encuentro Internacional - CABA" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-badge">Encuentro Internacional</span>
+          <h4>Primer Encuentro Internacional — CABA</h4>
+          <p>28 de marzo · Buenos Aires, CABA</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">Momentos compartidos</span>
+      <h2>Galería fotográfica</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-tabs">
+      <button class="tab-btn active" onclick="filterGallery('todos',this)">Todos</button>
+      <button class="tab-btn" onclick="filterGallery('practicas',this)">Prácticas</button>
+      <button class="tab-btn" onclick="filterGallery('exhibiciones',this)">Exhibiciones</button>
+      <button class="tab-btn" onclick="filterGallery('competiciones',this)">Competiciones</button>
+      <button class="tab-btn" onclick="filterGallery('grupales',this)">Encuentros</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- EVENTOS -->
+<section id="eventos">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">Calendario</span>
+      <h2>Próximos Eventos</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Competiciones, exhibiciones, exámenes y encuentros nacionales e internacionales.</p>
+    </div>
+    <div class="eventos-grid">
+      <div class="evento-card">
+        <div class="evento-fecha"><span class="evento-dia">28</span><span class="evento-mesanio">Mar · 2025</span></div>
+        <span class="evento-tipo">Encuentro Internacional</span>
+        <h3>Primer Encuentro Internacional de Daoyin</h3>
+        <p>Histórico encuentro con sedes simultáneas en Tandil y Buenos Aires. Participaron practicantes de toda la Argentina.</p>
+        <p class="evento-lugar">📍 Tandil y CABA, Buenos Aires</p>
+      </div>
+      <div class="evento-card">
+        <div class="evento-fecha"><span class="evento-dia">15</span><span class="evento-mesanio">Jun · 2025</span></div>
+        <span class="evento-tipo">Competición</span>
+        <h3>Torneo Nacional de Daoyin</h3>
+        <p>Encuentro de practicantes de todo el país. Categorías por nivel y edad. Abierto a miembros de la asociación.</p>
+        <p class="evento-lugar">📍 Buenos Aires — sede a confirmar</p>
+      </div>
+      <div class="evento-card">
+        <div class="evento-fecha"><span class="evento-dia">28</span><span class="evento-mesanio">Jul · 2025</span></div>
+        <span class="evento-tipo">Examen</span>
+        <h3>Examen de Certificación Internacional</h3>
+        <p>Evaluación oficial para obtener el certificado reconocido por la Universidad de Educación Física de Beijing.</p>
+        <p class="evento-lugar">📍 Centro de práctica — Buenos Aires</p>
+      </div>
+      <div class="evento-card">
+        <div class="evento-fecha"><span class="evento-dia">10</span><span class="evento-mesanio">Ago · 2025</span></div>
+        <span class="evento-tipo">Exhibición</span>
+        <h3>Muestra abierta al público</h3>
+        <p>Demostración de las distintas rutinas del sistema. Entrada libre y gratuita. Ideal para conocer la práctica por primera vez.</p>
+        <p class="evento-lugar">📍 Parque Centenario, CABA</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CENTROS ASOCIADOS -->
+<section id="centros">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">Red de centros</span>
+      <h2>Centros Asociados</h2>
+      <div class="divider"></div>
+      <p class="section-desc">La asociación integra centros de práctica unidos por la misma tradición y metodología del Prof. Zhang Guangde.</p>
+    </div>
+    <div class="centros-grid">
+      <div class="centro-card">
+        <img src="14657267_1764318047153903_337337068807421832_n.jpg" alt="Centro Mulan de Vitalidad">
+        <h4>Centro Mulan de Vitalidad</h4>
+        <p>Maestra Wu Hui Min<br>Investigación Zeng Nailiang</p>
+      </div>
+      <div class="centro-card">
+        <img src="20294049_125086718107923_8390419792045030361_n.png" alt="Esencia Wu">
+        <h4>Esencia Wu</h4>
+        <p>Chi Kung · Tai Chi Chuan · Mulan Chuan</p>
+      </div>
+      <div class="centro-card">
+        <img src="WhatsApp_Image_2026-03-17_at_08_32_00.jpeg" alt="Asociación Argentina">
+        <h4>Asociación Argentina</h4>
+        <p>Sede central · Buenos Aires<br>Miembro oficial de la red mundial</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSCRIPCIÓN -->
+<section id="inscripcion">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">Sumarte a la comunidad</span>
+      <h2>Inscripción y Clases</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Comenzá tu camino en el Daoyin. No se requiere experiencia previa.</p>
+    </div>
+    <div class="inscripcion-layout">
+      <div class="insc-info">
+        <h3>Información para principiantes</h3>
+        <p>Las clases están organizadas por niveles. Si es tu primer contacto con el Daoyin Yangsheng Gong, comenzarás en el nivel inicial donde aprenderás los fundamentos del sistema.</p>
+        <ul class="insc-lista">
+          <li>No se requiere experiencia previa en artes marciales ni disciplinas orientales</li>
+          <li>Apto para todas las edades y condiciones físicas</li>
+          <li>Clases regulares semanales en Buenos Aires y otras provincias</li>
+          <li>Certificación internacional reconocida por la Universidad de Beijing</li>
+          <li>Integración a la red mundial de practicantes de Daoyin</li>
+          <li>Clases de prueba disponibles — consultanos sin compromiso</li>
+        </ul>
+      </div>
+      <div class="insc-form">
+        <h3>Contacto de inscripción</h3>
+        <div class="form-group"><label>Nombre completo</label><input type="text" placeholder="Tu nombre y apellido" id="nombre"></div>
+        <div class="form-group"><label>Correo electrónico</label><input type="email" placeholder="tu@email.com" id="email"></div>
+        <div class="form-group"><label>Teléfono / WhatsApp</label><input type="tel" placeholder="+54 9 11 ..." id="tel"></div>
+        <div class="form-group">
+          <label>Interés</label>
+          <select id="interes">
+            <option value="">Seleccioná una opción...</option>
+            <option>Clases regulares</option>
+            <option>Clase de prueba</option>
+            <option>Examen de certificación</option>
+            <option>Evento / competición</option>
+            <option>Información general</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Mensaje (opcional)</label><textarea placeholder="¿Tenés alguna pregunta?" id="mensaje"></textarea></div>
+        <button class="form-submit" onclick="enviarConsulta()">Enviar consulta ✦</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">Encontranos</span>
+      <h2>Contacto</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contacto-grid">
+      <div class="contacto-card"><span class="contacto-icon">📧</span><h4>Email</h4><a href="mailto:info@daoyinargentina.org">info@daoyinargentina.org</a></div>
+      <div class="contacto-card"><span class="contacto-icon">📱</span><h4>WhatsApp</h4><a href="https://wa.me/5491100000000" target="_blank">+54 9 11 0000-0000</a></div>
+      <div class="contacto-card"><span class="contacto-icon">📸</span><h4>Instagram</h4><a href="https://instagram.com/daoyinargentina" target="_blank">@daoyinargentina</a></div>
+      <div class="contacto-card"><span class="contacto-icon">📘</span><h4>Facebook</h4><a href="https://facebook.com/daoyinargentina" target="_blank">Daoyin Argentina</a></div>
+      <div class="contacto-card"><span class="contacto-icon">📍</span><h4>Sede principal</h4><p>Buenos Aires, Argentina</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img class="footer-logo" src="WhatsApp_Image_2026-03-17_at_08_32_00.jpeg" alt="Logo">
+  <p class="footer-title">Asociación Argentina de Daoyin Yangsheng Gong</p>
+  <div class="footer-links">
+    <a href="#que-es">La Disciplina</a><a href="#videos">Videos</a><a href="#galeria">Galería</a>
+    <a href="#eventos">Eventos</a><a href="#centros">Centros</a><a href="#inscripcion">Inscripción</a><a href="#contacto">Contacto</a>
+  </div>
+  <p class="footer-copy">© 2025 Asociación Argentina de Daoyin Yangsheng Gong · Todos los derechos reservados</p>
+</footer>
+
+<script>
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+const fotos = [
+  { src:'33A_0158.jpg',                    label:'Competición — Torneo Tai Pei',              cat:'competiciones' },
+  { src:'DEL_CELU_058.jpg',                label:'Exhibición — Año Nuevo Chino',              cat:'exhibiciones'  },
+  { src:'AA_0_025A.JPG',                   label:'Abanico — Forma 30',                        cat:'practicas'     },
+  { src:'img166.jpg',                      label:'Práctica en Tiananmen, China',              cat:'practicas'     },
+  { src:'mmexport1742826567136.jpg',        label:'Práctica en la Muralla China',              cat:'practicas'     },
+  { src:'mmexport1742826580351.jpg',        label:'Práctica en la Muralla China',              cat:'practicas'     },
+  { src:'mmexport1742827179591__1_.jpg',    label:'Práctica grupal — Muralla China',           cat:'practicas'     },
+  { src:'IMG-20250610-WA0029.jpg',          label:'Práctica — Universidad de Beijing',         cat:'practicas'     },
+  { src:'IMG-20170423-WA0000.jpg',          label:'Encuentro de discípulos',                   cat:'grupales'      },
+];
+
+const catLabels = { practicas:'Práctica', exhibiciones:'Exhibición', competiciones:'Competición', grupales:'Encuentro' };
+
+function renderGallery(filter){
+  const grid = document.getElementById('galleryGrid');
+  const items = filter==='todos' ? fotos : fotos.filter(f=>f.cat===filter);
+  grid.innerHTML = items.map(f=>`
+    <div class="gallery-item" onclick="openLightbox('${f.src}','${f.label}')">
+      <img src="${f.src}" alt="${f.label}" loading="lazy">
+      <span class="gallery-cat-badge">${catLabels[f.cat]||f.cat}</span>
+      <div class="gallery-overlay"><span class="overlay-label">${f.label}</span></div>
+    </div>`).join('');
+}
+
+function filterGallery(cat,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery(cat);
+}
+renderGallery('todos');
+
+function openLightbox(src,caption){
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxCaption').textContent = caption;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(e){
+  if(!e || e.target===document.getElementById('lightbox') || e.target.classList.contains('lightbox-close')){
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow='';
+  }
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox({target:document.getElementById('lightbox')});});
+
+function enviarConsulta(){
+  const nombre=document.getElementById('nombre').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const tel=document.getElementById('tel').value.trim();
+  const interes=document.getElementById('interes').value;
+  const mensaje=document.getElementById('mensaje').value.trim();
+  if(!nombre||!email){alert('Por favor completá al menos tu nombre y correo electrónico.');return;}
+  const texto=encodeURIComponent(`Hola! Me contacto desde el sitio web.\n\nNombre: ${nombre}\nEmail: ${email}\nTel: ${tel||'-'}\nInterés: ${interes||'-'}\nMensaje: ${mensaje||'-'}`);
+  window.open(`https://wa.me/5491100000000?text=${texto}`,'_blank');
+}
+</script>
+</body>
+</html>
